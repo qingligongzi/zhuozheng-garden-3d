@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拙政园的四季 · 中园 3D 漫游</title>
+<meta name="description" content="从梧竹幽居的圆洞门走到见山楼。看一部 50 秒的四季短片，或走进可自由游览的苏州拙政园中园。">
+<meta name="theme-color" content="#f6f3ea"><meta property="og:title" content="拙政园的四季 · 中园 3D 漫游">
+<meta property="og:image" content="https://qingligongzi.github.io/zhuozheng-garden-3d/media/cover.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header><div class="inner bar">
+<a href="#top" class="word"><img src="mark.svg" width="32" height="32" alt="">中园四时</a>
+<nav aria-label="页面导航"><a href="#film">四季短片</a><a href="#visit">漫游指南</a><a href="#studio">制作手记</a></nav>
+<a href="https://github.com/qingligongzi/zhuozheng-garden-3d" class="source">GitHub <span>↗</span></a>
+</div></header>
+<main>
+<section class="hero">
+<h1><picture><source media="(max-width:680px)" srcset="media/cover-small.jpg"><img src="media/cover.jpg" alt="拙政园的四季 · 中园 3D 漫游" fetchpriority="high" width="1920" height="1080"></picture></h1>
+<div class="actions"><a class="primary" href="walk/index.html">入园漫游 <span>→</span></a><a class="play" href="#film" data-cue="0"><i></i> 观看短片</a></div>
+</section>
+<section class="inner section" id="film">
+<div class="heading"><div><div class="cap">壹　／　四季短片</div><h2>一池水，四时景</h2></div>
+<p>同一座北月台，在片中出现两次。十五秒时，荷叶铺到脚边。四十秒时，水面映着雪后的枯枝。</p></div>
+<video controls playsinline preload="none" poster="media/poster.jpg" src="media/seasons.mp4" aria-label="拙政园四季漫游，鸟鸣、水声、风声，无对白"></video>
+<div class="chapters" aria-label="点击画面跳转到对应季节">
+<a data-cue="0" href="media/seasons.mp4#t=0"><img src="media/spring.jpg" alt="远香堂内的桌椅与窗外春色" loading="lazy"><b>春 · 远香堂</b><time>00:00</time></a>
+<a data-cue="15" href="media/seasons.mp4#t=15"><img src="media/summer.jpg" alt="夏日的粉荷与水波" loading="lazy"><b>夏 · 北月台</b><time>00:15</time></a>
+<a data-cue="25" href="media/seasons.mp4#t=25"><img src="media/autumn.jpg" alt="落日映照下的香洲" loading="lazy"><b>秋 · 香洲</b><time>00:25</time></a>
+<a data-cue="35" href="media/seasons.mp4#t=35"><img src="media/winter.jpg" alt="雪中的荷风四面亭" loading="lazy"><b>冬 · 荷风四面亭</b><time>00:35</time></a>
+</div>
+<div class="caption"><span>点选四季跳转　·　自然声版</span><a href="media/seasons.mp4" download="中园四时-自然声版.mp4">下载短片 ↓　1080p / 24 fps</a></div>
+</section>
+<section class="visit" id="visit"><div class="inner split">
+<img class="photo" src="walk/album/8.jpg" alt="中园实时漫游取景" loading="lazy">
+<div><div class="cap">贰　／　漫游指南</div><h2>从远香堂出发</h2>
+<p>出堂临水，沿岸去找梧竹幽居的圆洞门。也可以乘着黄昏的光走向小飞虹，再到见山楼看月色。入口提供七种天光与天气，可自由切换。</p>
+<dl><dt>行走</dt><dd>W A S D 或屏幕左侧摇杆</dd><dt>环顾</dt><dd>拖动画面，按 M 展开地图</dd><dt>换景</dt><dd>按 [ 或 ] 切换，空格拍照</dd></dl>
+<a href="walk/index.html" class="primary">进入中园 <span>→</span></a>
+<small>推荐电脑浏览器，需 WebGL 2。首次入园约 70 MB，低性能设备可选择「省电」。</small></div>
+</div></section>
+<section class="inner section" id="studio">
+<div class="heading"><div><div class="cap">叁　／　制作手记</div><h2>把一座园子搬进浏览器</h2></div><p>这是以苏州拙政园中园为原型的独立 3D 创作。建筑尺度、陈设、植被及园路经过艺术化取舍，不能用于实地导航或测绘。</p></div>
+<div class="notes">
+<article><h3>造园</h3><p>以远香堂为坐标原点，用 Blender 和 Python 组织建筑、湖石与植物。水岸弯折，游线穿过亭廊，也能走进香洲和见山楼。</p><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/tree/main/model">建模脚本 ↗</a></article>
+<article><h3>借光</h3><p>Three.js 驱动实时漫游。风吹动叶片与荷塘，波面改变倒影的方向。间接光由光照探针近似计算，随日照变化。</p><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/tree/main/viewer">实时渲染代码 ↗</a></article>
+<article><h3>取景</h3><p>用 ModernGL 在 Colab GPU 上拍摄十组镜头，再用 FFmpeg 叠化。听到的鸟鸣、水声和风声来自合成的四季环境音。</p><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/tree/main/film">摄影机与剪辑脚本 ↗</a></article>
+</div></section></main>
+<footer><div class="inner caption"><span>中园四时　·　封面由片中画面经 AI 辅助设计</span><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/blob/main/CREDITS.md">素材来源 ↗</a><a href="#top">回到页首 ↑</a></div></footer>
+<script>
+const film = document.querySelector('video');
+const chapters = document.querySelectorAll('.chapters a');
+let requested=0, localCopy;
+const original=film.src;
+function seek() {
+  if (!requested || film.error) return;
+  if (film.seekable.length && film.seekable.end(0)>=requested) {
+    film.currentTime=requested;
+    requested=0;
+  } else if (film.src===original && !localCopy && /^https?:/.test(original)) {
+    // Non-range static servers can only seek after a complete local copy.
+    localCopy=fetch(original).then(r=>{
+      if (!r.ok) throw Error(r.status);
+      return r.blob();
+    }).then(blob=>{
+      if (!requested) return;
+      film.src=URL.createObjectURL(blob);
+      film.currentTime=requested;
+      film.play().catch(()=>film.focus());
+    }).catch(()=>{localCopy=null;film.focus()});
+  }
+}
+film.addEventListener('canplay',seek);
+for (const link of document.querySelectorAll('[data-cue]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    film.scrollIntoView({block:'center'});
+    requested=Number(link.dataset.cue);
+    if(requested===0) film.currentTime=0;
+    else if(film.readyState>=1) seek();
+    else film.currentTime=requested;
+    film.play().catch(()=>film.focus());
+  });
+}
+film.addEventListener('timeupdate', () => {
+  const active = [...chapters].filter(link => Number(link.dataset.cue) <= film.currentTime).pop();
+  chapters.forEach(link => link === active ? link.setAttribute('aria-current','true') : link.removeAttribute('aria-current'));
+});
+</script>
+</body></html>

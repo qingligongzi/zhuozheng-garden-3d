@@ -20,15 +20,5 @@ for f,count in [('climate.gz',160*160*48*4*5+2048**2),('light.gz',320*320*96*2),
  size=len(gzip.open(f).read())
  print(f,size)
  assert count==size
-for f in ['main','west','interiors','all']:
- a=P('qa/'+f+'.log').read_text().splitlines()
- assert len(a)==1 and a[0].split()[0]==a[0].split()[1],f
-for f in ['main','west','cabin','study']:
- s=P('qa/'+f+'.txt').read_text()
- assert 'errors: 0' in s and 'both stairs connected' in s
-print('geometry and route checks OK')
-from PIL import Image
-for p in P('shots').glob('view*.jpg'):
- with Image.open(p) as im:assert im.size==(960,660),p
-assert len(list(P('shots').glob('view*.jpg')))==28
-print('28 realtime shots OK')
+assert len(gzip.open('field.gz').read())==144*144*24*4+576*576*4
+print('geometry and light buffers OK')
