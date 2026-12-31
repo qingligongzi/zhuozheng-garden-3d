@@ -1,0 +1,14 @@
+{
+  "name": "zhuozheng-garden-3d",
+  "version": "5.3.0",
+  "private": true,
+  "description": "拙政园中园 · WebGL 漫游与四季短片",
+  "scripts": {
+    "build": "node viewer/build.cjs",
+    "offline": "node viewer/build.cjs --offline",
+    "test": "cd viewer && node route-check.cjs && node route-check.cjs west && node route-check.cjs study && node route-check.cjs cabin",
+    "film": "cd film && node prepare.cjs",
+    "serve": "python3 -m http.server 8035 --bind 127.0.0.1 --directory docs"
+  },
+  "dependencies": {"three": "0.180.0", "esbuild": "0.25.10"}
+}
