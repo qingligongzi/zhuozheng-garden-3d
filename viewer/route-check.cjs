@@ -13,7 +13,7 @@ if(process.argv.includes('study'))route=studyLine;
 if(process.argv.includes('cabin'))route=cabinLine;
 for(let i=0;i<route.at(-1)[0]*50;i++)follow(.02);
 console.log({errors,distance,maxStep,duration:route.at(-1)[0]});if(errors||maxStep>.065)throw Error("path");
-if(process.env.TRACE)fs.writeFileSync(route===studyLine?'study.json':route===cabinLine?'cabin.json':process.env.WEST?'west-trace.json':'trace.json',JSON.stringify(track));
+if(process.env.TRACE)fs.writeFileSync('../model/'+(route===studyLine?'study.json':route===cabinLine?'cabin.json':process.env.WEST?'west-trace.json':'trace.json'),JSON.stringify(track));
 baseZ=1.25;let start=[0,-98],points=[start];let seen=new Set();
 for(let i=0;i<points.length;i++){let [x,y]=points[i];for(let [a,b] of [[x-1,y],[x+1,y],[x,y+1],[x,y-1]]){let k=a+':'+b;if(seen.has(k)||!walk(a*.1,b*.1))continue;seen.add(k);points.push([a,b])}}
 for(let [name,w,k,P] of paths)for(let [x,y] of P)if(!seen.has(Math.round(x*10)+":"+Math.round(y*10)))throw Error(name+" unreachable "+x+" "+y);

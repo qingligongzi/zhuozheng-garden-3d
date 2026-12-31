@@ -20,3 +20,8 @@ model/mesh.json
 film/extract.js
 film/bundle/
 film/renders/
+model/cabin.json
+model/study.json
+model/cover.txt
+model/field.png
+model/qa/

@@ -8,7 +8,7 @@
     "offline": "node viewer/build.cjs --offline",
     "test": "cd viewer && node route-check.cjs && node route-check.cjs west && node route-check.cjs study && node route-check.cjs cabin",
     "film": "cd film && node prepare.cjs",
-    "serve": "python3 -m http.server 8035 --bind 127.0.0.1 --directory docs"
+    "serve": "python3 serve.py"
   },
   "dependencies": {"three": "0.180.0", "esbuild": "0.25.10"}
 }

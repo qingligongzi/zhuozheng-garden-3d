@@ -46,7 +46,7 @@
 <article><h3>借光</h3><p>Three.js 驱动实时漫游。风吹动叶片与荷塘，波面改变倒影的方向。间接光由光照探针近似计算，随日照变化。</p><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/tree/main/viewer">实时渲染代码 ↗</a></article>
 <article><h3>取景</h3><p>用 ModernGL 在 Colab GPU 上拍摄十组镜头，再用 FFmpeg 叠化。听到的鸟鸣、水声和风声来自合成的四季环境音。</p><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/tree/main/film">摄影机与剪辑脚本 ↗</a></article>
 </div></section></main>
-<footer><div class="inner caption"><span>中园四时　·　封面由片中画面经 AI 辅助设计</span><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/blob/main/CREDITS.md">素材来源 ↗</a><a href="#top">回到页首 ↑</a></div></footer>
+<footer><div class="inner caption"><span>中园四时　·　封面由片中画面经 AI 辅助设计</span><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/blob/main/CREDITS.md">素材来源 ↗</a><a href="https://github.com/qingligongzi/zhuozheng-garden-3d/releases">离线版与 Blender 工程 ↓</a><a href="#top">回到页首 ↑</a></div></footer>
 <script>
 const film = document.querySelector('video');
 const chapters = document.querySelectorAll('.chapters a');
@@ -59,11 +59,13 @@ function seek() {
     requested=0;
   } else if (film.src===original && !localCopy && /^https?:/.test(original)) {
     // Non-range static servers can only seek after a complete local copy.
-    localCopy=fetch(original).then(r=>{
+    const asset=new URL(original);
+    asset.searchParams.set('full','1');
+    localCopy=fetch(asset,{cache:'no-store'}).then(r=>{
       if (!r.ok) throw Error(r.status);
       return r.blob();
     }).then(blob=>{
-      if (!requested) return;
+      if (!requested) {localCopy=null;return;}
       film.src=URL.createObjectURL(blob);
       film.currentTime=requested;
       film.play().catch(()=>film.focus());

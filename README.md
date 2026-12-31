@@ -1,6 +1,6 @@
 # 中园四时 · 拙政园的四季
 
-**[项目介绍](https://qingligongzi.github.io/zhuozheng-garden-3d/)　·　[进入 3D 漫游](https://qingligongzi.github.io/zhuozheng-garden-3d/walk/)　·　[四季短片](https://qingligongzi.github.io/zhuozheng-garden-3d/media/seasons.mp4)**
+**[项目介绍](https://qingligongzi.github.io/zhuozheng-garden-3d/)　·　[进入 3D 漫游](https://qingligongzi.github.io/zhuozheng-garden-3d/walk/)　·　[四季短片](https://qingligongzi.github.io/zhuozheng-garden-3d/media/seasons.mp4)　·　[下载离线版和 Blender 工程](https://github.com/qingligongzi/zhuozheng-garden-3d/releases)**
 
 [![梧竹幽居的月洞门 · 拙政园的四季](docs/media/cover.jpg)](https://qingligongzi.github.io/zhuozheng-garden-3d/)
 
@@ -24,7 +24,7 @@ An independent 3D interpretation of the central section of Suzhou’s Humble Adm
 仓库包含已构建的静态网站。直接在仓库根目录运行以下命令，在浏览器打开 <http://127.0.0.1:8035/>。部署使用 main 分支的 docs 目录。网页版本依赖相对路径加载资源，请通过 HTTP 访问。
 
 ```sh
-python3 -m http.server 8035 --bind 127.0.0.1 --directory docs
+python3 serve.py
 ```
 
 开发和离线打包需要 Node.js 22+ 与 npm。无需本地 Blender 或独立 GPU 即可构建网页。

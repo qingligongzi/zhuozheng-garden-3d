@@ -20,5 +20,5 @@ for f,count in [('climate.gz',160*160*48*4*5+2048**2),('light.gz',320*320*96*2),
  size=len(gzip.open(f).read())
  print(f,size)
  assert count==size
-assert len(gzip.open('field.gz').read())==144*144*24*4+576*576*4
+assert len(gzip.open('field.gz').read())==144*144*24*4+1152*1152*4
 print('geometry and light buffers OK')
